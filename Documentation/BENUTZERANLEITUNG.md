@@ -1,37 +1,38 @@
 # 📖 Rezeptschatz – Das umfassende Benutzerhandbuch
 
-Willkommen beim offiziellen Benutzerhandbuch für **Rezeptschatz**, Ihrem privaten, selbstgehosteten Rezeptverwaltungs- und Kochsystem.
+Willkommen beim offiziellen Benutzerhandbuch für **Rezeptschatz** *(Stand: Version 1.2.0 – WebApp & Flutter-App)*, Ihrem privaten, selbstgehosteten Rezeptverwaltungs- und Kochsystem für die ganze Familie.
 
-Rezeptschatz wurde für den modernen Kochalltag entwickelt: Ob auf dem Laptop am Schreibtisch, auf dem Tablet in der Küche oder auf dem Smartphone unterwegs – alle Ihre Rezepte, Menüpläne und Einkäufe sind jederzeit blitzschnell verfügbar.
+Rezeptschatz wurde für den modernen Kochalltag entwickelt: Ob auf dem Laptop am Schreibtisch, auf dem Tablet in der Küche oder auf dem Smartphone unterwegs – alle Ihre Rezepte, Fotos, Menüpläne und Einkäufe sind jederzeit blitzschnell und auch offline verfügbar.
 
 ---
 
 ## Inhaltsverzeichnis
 
 1. [Überblick & Architektur](#1-überblick--architektur)
-2. [Erste Schritte & PWA-Installation](#2-erste-schritte--pwa-installation-tablet--smartphone)
-3. [Navigation & Benutzeroberfläche](#3-navigation--benutzeroberfläche)
+2. [Erste Schritte, Installation & Familienkonten](#2-erste-schritte-installation--familienkonten-pwa--android-app)
+3. [Navigation, Benutzeroberfläche & Dunkelmodus](#3-navigation-benutzeroberfläche--dunkelmodus)
 4. [Rezepte finden & kochen](#4-rezepte-finden--kochen)
-   - [Suche & Filter](#suche--filter)
-   - [Die Rezeptansicht](#die-rezeptansicht)
-   - [Dynamischer Portionsrechner](#dynamischer-portionsrechner)
-   - [Druckansicht & PDF-Export](#druckansicht--pdf-export)
+   - [Suche, aufklappbare Filter & „Überrasch mich!“](#suche-aufklappbare-filter--überrasch-mich)
+   - [Die Rezeptansicht & Küchen-Helfer](#die-rezeptansicht--küchen-helfer)
+   - [Vollbild Koch-Modus & Koch-Timer](#vollbild-koch-modus--integrierter-koch-timer)
+   - [Dynamischer Portionsrechner, Bewerten & Teilen](#dynamischer-portionsrechner-bewerten--teilen)
 5. [Die Wege für neue Rezepte](#5-die-wege-für-neue-rezepte)
-   - [Weg 1: Rezept manuell erfassen](#weg-1-rezept-manuell-erfassen)
+   - [Weg 1: Rezept manuell erfassen & Foto hochladen](#weg-1-rezept-manuell-erfassen--foto-hochladen)
    - [Weg 2: Web-Rezept-Import & Suche (inkl. Leckerschmecker.de)](#weg-2-neues-rezept-suchen--im-rezeptschatz--web-suchen)
-   - [Weg 3: 📷 Kochbuch-Scan (OCR)](#weg-3--kochbuch-scan-ocr)
+   - [Weg 3: 📷 Kochbuch-Scan (OCR & Kamera)](#weg-3--kochbuch-scan-ocr--kamera)
    - [Weg 4: 🤖 Mit KI & Kühlschrank kochen (Foto-Scan)](#weg-4--mit-ki--kühlschrank-kochen-foto-scan)
 6. [🥑 Nährwerte ermitteln & Kategorien zuweisen (KI-Rechner)](#6--nährwerte-ermitteln--kategorien-zuweisen-ki-rechner)
    - [Aufruf & Eingabe](#aufruf--eingabe)
    - [Automatische KI-Berechnung & Zutaten-Kategorien](#automatische-ki-berechnung--zutaten-kategorien)
    - [Nährwerte überprüfen, anpassen & Commit](#nährwerte-überprüfen-anpassen--commit)
-7. [Einkaufsliste](#7-einkaufsliste)
+7. [Einkaufsliste (inkl. Supermarkt-Abteilungen)](#7-einkaufsliste-inkl-supermarkt-abteilungen)
 8. [Menüplaner](#8-menüplaner)
 9. [Kategorien & Schlagwörter verwalten](#9-kategorien--schlagwörter-verwalten)
-10. [📱 Mobile Flutter-App: Synchronisation & Offline-Nutzung](#10--mobile-flutter-app-synchronisation--offline-nutzung)
-    - [Neues hellblaues App-Icon](#neues-hellblaues-app-icon)
-    - [Rezepte aus der Datenbank aktualisieren (Sync)](#rezepte-aus-der-datenbank-aktualisieren-sync)
-    - [Offline-Fähigkeit in der Küche](#offline-fähigkeit-in-der-küche)
+10. [📱 Mobile Flutter-App: 2-Wege-Sync, Updates & Offline-Nutzung](#10--mobile-flutter-app-2-wege-sync-updates--offline-nutzung)
+    - [App-Icon & feste App-Signatur](#app-icon--feste-app-signatur)
+    - [2-Wege-Synchronisation & Auto-Sync](#2-wege-synchronisation--auto-sync-beim-start)
+    - [Automatisches Update-Banner](#automatisches-update-banner)
+    - [Offline-Bildcache & Offline-Fähigkeit in der Küche](#offline-bildcache--offline-fähigkeit-in-der-küche)
 11. [Administration & Server-Befehle (Raspberry Pi)](#11-administration--server-befehle-raspberry-pi)
     - [Software-Aktualisierung (Git Pull)](#software-aktualisierung-git-pull)
     - [Neuer Nährwert-Konsolenbefehl (`get:nutritional-val`)](#neuer-nährwert-konsolenbefehl-getnutritional-val)
@@ -42,38 +43,55 @@ Rezeptschatz wurde für den modernen Kochalltag entwickelt: Ob auf dem Laptop am
 
 ## 1. Überblick & Architektur
 
-Rezeptschatz kombiniert ein modernes Web-Frontend (Laravel, Livewire, Tailwind CSS) mit einer robusten MySQL/MariaDB-Datenbank und einer nativen Flutter-App.
+Rezeptschatz kombiniert ein modernes Web-Frontend (Laravel, Livewire, Tailwind CSS) mit einer robusten MySQL/MariaDB-Datenbank und einer nativen **Flutter-App** für Smartphones und Tablets.
 
 - **Entwicklungsumgebung:** Windows-Laptop mit Laragon (`http://Rezeptschatz.test:8081`).
 - **Produktionsserver:** Raspberry Pi zu Hause im 24/7-Betrieb (`https://rhz.internet-box.ch:8449`).
-- **Bedienung:** Optimiert für Touchscreens (Samsung Galaxy Tablet), Smartphones (Flutter & PWA) und Desktop-Browser.
+- **App-Download:** Direkt über den Raspberry Pi (`https://rhz.internet-box.ch:8449/download`) oder über das Online-Portfolio (`https://roberthoferzuerich-alt.github.io/portfolio/`).
+- **Bedienung:** Optimiert für Touchscreens (Samsung Galaxy Tablet), Smartphones (Flutter-App & PWA) und Desktop-Browser – wahlweise im **Hell- oder Dunkelmodus**.
 - **Künstliche Intelligenz:** Integrierte multimodale Bild- und Texterkennung sowie Nährwertanalyse über Google Gemini (`gemini-3-flash-preview`).
 
 ---
 
-## 2. Erste Schritte & PWA-Installation (Tablet & Smartphone)
+## 2. Erste Schritte, Installation & Familienkonten (PWA & Android-App)
 
-Rezeptschatz ist als **Progressive Web App (PWA)** konzipiert. Sie können die Web-Anwendung wie eine native App auf Ihrem Tablet installieren – ohne störende Browser-Adressleiste und im Vollbildmodus.
+Sie können Rezeptschatz entweder als **native Android-App (APK)** oder als **Progressive Web App (PWA)** im Browser nutzen.
 
-### Installation auf dem Samsung / Android Tablet:
+### Installation der Android-App (Empfohlen für Smartphones)
+1. Öffnen Sie auf Ihrem Android-Smartphone die Download-Seite:
+   - Direkt über den Raspberry Pi: `https://rhz.internet-box.ch:8449/download`
+   - Oder über das Portfolio: `https://roberthoferzuerich-alt.github.io/portfolio/`
+2. Laden Sie die Datei **`RezeptSchatz.apk`** herunter und tippen Sie darauf.
+3. Erlauben Sie beim allerersten Mal in den Android-Einstellungen die Option **„Aus dieser Quelle zulassen“** (unbekannte Apps installieren).
+4. Tippen Sie auf **„Installieren“** – fertig!
+5. **Nahtlose Updates:** Dank fester App-Signatur (`ch.hofer.rezeptschatz`) lassen sich künftige Versionen einfach über die bestehende App installieren – alle lokalen Daten und Einstellungen bleiben dabei erhalten.
+
+### Installation als PWA auf dem Samsung / Android Tablet
+Rezeptschatz lässt sich im Browser wie eine native App ohne Adressleiste installieren:
 1. Öffnen Sie Google Chrome auf Ihrem Tablet.
 2. Rufen Sie Ihre Adresse auf: `https://rhz.internet-box.ch:8449`.
 3. Melden Sie sich mit Ihrem Benutzerkonto an.
 4. Tippen Sie oben rechts im Browser auf das **3-Punkte-Menü** (⋮).
-5. Wählen Sie **„App installieren“** oder **„Zum Startbildschirm hinzufügen“**.
-6. Bestätigen Sie mit **„Installieren“**.
+5. Wählen Sie **„App installieren“** oder **„Zum Startbildschirm hinzufügen“** und bestätigen Sie mit **„Installieren“**.
 
-Ab sofort finden Sie das Rezeptschatz-Icon auf Ihrem Startbildschirm und öffnen die Anwendung mit einem Fingertipp.
+### Familienkonten, Anmeldung & Privatsphäre
+Rezeptschatz unterstützt mehrere Benutzerkonten (z. B. Robert, Annemarie, Lucienne) mit sauberer Datentrennung:
+- **Was sieht welches Familienmitglied?**
+  - **Rezepte:** Jedes Mitglied sieht seine eigenen Rezepte sowie die geteilten Familienrezepte.
+  - **Persönliche Bereiche:** Favoriten (⭐), Einkaufsliste, Menüplaner, Bewertungen und „Heute gekocht“-Zähler gehören jeweils zum angemeldeten Benutzerkonto.
+- **Saubere Token-Trennung:** In der Flutter-App speichert jedes Benutzerkonto sein eigenes Login-Token. Beim Wechseln des Benutzers kommen sich die Konten nicht in die Quere.
+- **Erster Datenbank-Sync:** Geben Sie beim ersten Synchronisieren Ihres Kontos einmalig Ihr Passwort ein. Danach synchronisiert die App automatisch.
+- **Passwort ändern:** Tippen Sie oben rechts auf Ihren Namen und wählen Sie **„Passwort ändern“**. Nach Eingabe des aktuellen und des neuen Passworts wird Ihr Passwort **direkt auf dem Raspberry Pi Server** aktualisiert.
 
 ---
 
-## 3. Navigation & Benutzeroberfläche
+## 3. Navigation, Benutzeroberfläche & Dunkelmodus
 
-Die Navigation ist übersichtlich aufgeteilt:
+Die Navigation ist übersichtlich aufgeteilt und passt sich automatisch an Smartphone, Tablet und Desktop an:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│ [Logo] Rezeptschatz                                   [Robert Hofer >] │
+│ [Logo] Rezeptschatz                           [🔄] [Robert Hofer >]    │
 ├────────────────────────────────────────────────────────────────────────┤
 │ Rezepte >  |  Neues Rezept suchen >  |  Einkaufsliste  |  Menüplaner   │
 │            |                         |                 |  Mehr >       │
@@ -81,7 +99,12 @@ Die Navigation ist übersichtlich aufgeteilt:
 ```
 
 - **Logo / Titel:** Führt immer zurück zur Rezeptübersicht.
-- **Benutzerkonto (oben rechts):** Zeigt den angemeldeten Benutzer; erlaubt Passwortänderungen, KI-Einstellungen und Abmeldung.
+- **Sync-Symbol (🔄):** Öffnet den Datenbank-Abgleich mit dem Raspberry Pi.
+- **Benutzerkonto (oben rechts):** Zeigt den angemeldeten Benutzer und bietet:
+  - **Benutzer wechseln** (Familienkonten)
+  - **Passwort ändern** (live auf dem Server)
+  - **🌙 Dunkelmodus (Dark Mode):** Schaltet die gesamte App zwischen hellem Design und augenschonendem dunklem Design um (Einstellung wird dauerhaft gespeichert).
+  - **KI-Einstellungen & Abmeldung**
 - **Rezepte > (Ausklappmenü):**
   - **Liste der Rezepte:** Ihre gesamte Rezeptsammlung mit Schnellfiltern und Suchfunktion.
   - **Rezepte meiner Freunde:** Geteilte Rezepte anderer Benutzer.
@@ -93,41 +116,51 @@ Die Navigation ist übersichtlich aufgeteilt:
   - **Im Rezeptschatz suchen:** Schnelle Volltextsuche in Ihren eigenen Rezepten, Zutaten und Notizen.
   - **Aus dem Internet (URL) & Webseiten:** Rezepte im Web suchen (z. B. auf Chefkoch, Betty Bossi, Swissmilk, Leckerschmecker) oder eine direkte Internet-Adresse eingeben und mit 1 Klick importieren.
   - **Lesezeichen:** Schneller Zugriff auf Ihre Lieblingsrezepte.
-- **Einkaufsliste:** Ihre aktuellen Zutaten und Einkäufe mit Checkboxen zum Abhaken.
+- **Einkaufsliste:** Ihre aktuellen Zutaten und Einkäufe mit Abteilungs-Sortierung und Checkboxen.
 - **Menüplaner:** Wochenplaner für Mahlzeiten von Montag bis Sonntag.
 
 ---
 
 ## 4. Rezepte finden & kochen
 
-### Suche, Filter & Sichtbarkeit
+### Suche, aufklappbare Filter & „Überrasch mich!“
 Auf der Hauptseite (`/recipes`) finden Sie jedes Gericht in Sekundenschnelle:
-- **Autoren-Reiter (Sichtbarkeit):**
-  - **„Alle Rezepte“ (Gesamtansicht):** Zeigt ausschliesslich freigegebene Rezepte. Eigene Rezepte, die Sie als privat markiert haben, sind hier zum Schutz Ihrer Privatsphäre ausgeblendet.
-  - **„Meine“:** Zeigt alle Ihre persönlichen Rezepte (sowohl freigegebene als auch private). Private Rezepte erkennen Sie am dunklen Badge `🔒 Privat`.
-  - **„Familie / Geteilt“:** Zeigt freigegebene Rezepte anderer Benutzer oder Familienmitglieder.
 - **Echtzeit-Suchfeld:** Tippen Sie beliebige Wörter ein (z. B. *„Hackfleisch“*, *„Risotto“*, *„Zitronen“*). Das System durchsucht Titel, Beschreibung und alle Zutaten live beim Tippen.
-- **Kategorie-Buttons:** Ein Klick auf *„Fleisch“*, *„Geflügel“*, *„Fisch“*, *„Teigwaren“*, *„Gemüse“*, *„Käse“* etc. filtert die Liste sofort.
-- **Schlagwörter / Tags:** Filter-Chips wie `#Schnell`, `#Gäste & Fest`, `#Backofen` grenzen die Treffer weiter ein.
+- **Auf- & zuklappbare Kategorien & Schlagwörter:**
+  - Tippen Sie auf **„Kategorien“** oder **„Schlagwörter“**, um die Filterleiste bei Bedarf auf- oder zuzuklappen – so bleibt auf dem Smartphone viel Platz für die Rezeptkarten.
+  - **Kompakte Spalten zum Wischen:** Kategorien erscheinen in übersichtlichen 8er-Spalten, Schlagwörter in 5er-Spalten. Sie können bequem nach links und rechts wischen (Touch, Maus oder Trackpad) oder die **`<` / `>`-Pfeiltasten** und den sichtbaren Scrollbalken nutzen.
+  - **Rezeptanzahl auf einen Blick:** Neben jeder Kategorie und jedem Schlagwort steht direkt in Klammern, wie viele Rezepte dazugehören.
+- **🎲 „Überrasch mich!“ (Zufallsrezept):** Sie wissen nicht, was Sie heute kochen sollen? Ein Tipp auf den **„Überrasch mich!“**-Button schlägt sofort ein zufälliges Rezept aus Ihrer Sammlung (oder der aktuellen Filterauswahl) vor. Mit **„Nächster Vorschlag“** würfeln Sie neu, mit **„Rezept öffnen“** geht es direkt los.
 - **Favoriten-Filter (⭐):** Zeigt ausschliesslich Ihre Lieblingsrezepte an.
 - **Sortierung:** Wechseln Sie zwischen *„Neueste zuerst“*, *„Titel (A–Z)“* oder *„Zubereitungszeit“*.
-- **Ansichtsumschalter:** Wechseln Sie per Klick zwischen grosser Kachel- und kompakter Listenansicht.
 
-### Die Rezeptansicht & ergonomisches Zutatenlayout
+### Die Rezeptansicht & Küchen-Helfer
 Tippen Sie auf eine Rezeptkarte, um die Kochansicht zu öffnen:
-- **Grosses Rezeptbild:** Appetitliche Darstellung des fertigen Gerichts.
-- **Freigabestatus (1-Klick-Umschalter):** Direkt oben in der Aktionsleiste sehen Sie, ob Ihr Rezept `🌐 Freigegeben` oder `🔒 Privat` ist. Ein einfacher Klick schaltet den Status sofort um!
+- **Grosses Rezeptbild:** Appetitliche Darstellung des fertigen Gerichts (auch offline dank lokalem Bildcache).
 - **Zeiten:** Vorbereitungszeit, Kochzeit und Ruhezeit.
 - **Nährwerte-Leiste pro Portion:**
   - Kalorien (kcal), Eiweiss (g), Fett (g) und Kohlenhydrate (g).
   - Über den Button **„Anpassen“** bzw. **„Nährwerte berechnen“** können fehlende Nährwerte per KI kalkuliert oder korrigiert werden.
-- **Ergonomisches Zutatenlayout (Auge-freundlich):**
-  - **Ganz links:** Alle Mengenangaben und Einheiten (z. B. `400 g`, `2 Stück`, `1 TL`) stehen in einer festen, linksbündigen Spalte sauber untereinander ausgerichtet.
-  - **Rechts daneben:** Der Zutatennamen und darunter die Detailbeschreibung (z. B. *„fein gehackt“*, *„mittelgross“*). So erfasst das Auge beim Kochen die Mengen blitzschnell ohne langes Suchen.
+- **☀️ Display wach halten (Wakelock):** Aktivieren Sie den Schalter **„Display wach halten“**, damit sich der Bildschirm Ihres Smartphones oder Tablets während des Kochens nicht automatisch ausschaltet.
+- **Zutatenliste:** Mit interaktiven Checkboxen zum Abhaken während des Kochens.
+- **Zubereitungsschritte:** Gut lesbare Nummerierung der Einzelschritte mit anklickbaren Zeitangaben.
+- **Druckansicht & PDF-Export (🖨️):** Druckoptimierte Seite ohne störende Menüleisten.
+
+### Vollbild Koch-Modus & integrierter Koch-Timer
+Für entspanntes Kochen ohne ständiges Scrollen bietet die App zwei praktische Küchen-Werkzeuge:
+- **👨‍🍳 Vollbild Koch-Modus:**
+  - Tippen Sie in der Rezeptansicht auf **„Koch-Modus“**.
+  - Jeder Zubereitungsschritt wird einzeln in **extra grosser, gut lesbarer Schrift** auf dem gesamten Bildschirm angezeigt.
+  - Ein **Fortschrittsbalken** zeigt an, bei welchem Schritt Sie sind; mit **„Zurück“** und **„Weiter“** wechseln Sie mühelos zum nächsten Arbeitsschritt.
+- **⏱️ Integrierter Koch-Timer:**
+  - Zeitangaben in den Zubereitungsschritten (z. B. *„15 Minuten“*, *„20 Min.“*, *„1 Stunde“*) werden automatisch erkannt und als anklickbare Timer-Buttons angeboten.
+  - Ein Tipp startet sofort einen **Live-Countdown**, der als übersichtliches Banner im oberen Bereich mitläuft (mit Pause/Reset).
+
+### Dynamischer Portionsrechner, Bewerten & Teilen
 - **Dynamischer Portionsrechner:** Mit `+` und `-` Portionen ändern – alle Mengenangaben rechnen sich in Echtzeit mathematisch exakt um!
-- **Zutaten zur Einkaufsliste:** Mit einem Klick auf **„Auf Einkaufsliste“** landen alle Zutaten direkt in der Einkaufsliste.
-- **Zubereitungsschritte:** Gut lesbare Nummerierung der Einzelschritte mit Markdown-Unterstützung.
-- **Druckansicht & PDF-Export (🖨️):** Druckoptimierte Seite ohne störende Menüleisten für die Küche.
+- **⭐ Familien-Bewertung (1–5 Sterne):** Vergeben Sie direkt im Rezept 1 bis 5 Sterne, um Lieblingsgerichte zu markieren.
+- **🍳 „Heute gekocht“-Zähler:** Ein Tipp auf **„Heute gekocht“** merkt sich das heutige Datum und zählt mit, wie oft Sie das Gericht bereits zubereitet haben.
+- **📤 Rezept teilen:** Tippen Sie auf das **Teilen-Symbol**, um das komplette Rezept (Titel, Portionen, Zutaten und Zubereitungsschritte) sauber formatiert per WhatsApp, E-Mail oder SMS an Familie und Freunde zu senden.
 
 ---
 
@@ -137,19 +170,18 @@ Rezeptschatz bietet vier flexible Möglichkeiten, um neue Gerichte in Ihre Samml
 
 ---
 
-### Weg 1: Rezept manuell erfassen
+### Weg 1: Rezept manuell erfassen & Foto hochladen
 *Für eigene Familienrezepte und freie Kreationen.*
 
 1. Wählen Sie im Menü **Rezepte > ➔ Rezept erstellen** (`/recipes/create`).
 2. Füllen Sie die Grunddaten aus (Titel, Beschreibung, Portionen, Zeiten).
-3. **Freigabe & Favorit:** 
-   - Über das Kontrollkästchen **„Freigegeben“** (standardmässig aktiviert) steuern Sie, ob das Rezept in der Gesamtansicht für andere sichtbar ist oder als `🔒 Privat` nur für Sie selbst.
-   - Mit dem **⭐ Favorit**-Kästchen kennzeichnen Sie persönliche Lieblingsrezepte.
-4. **Rezeptbild:** Foto hochladen (vom Tablet, Smartphone oder PC).
-5. **Zutaten erfassen:** Zeilenweise Menge, Einheit und Zutat eingeben.
-6. **Zubereitungsschritte:** Text eingeben und beliebig viele Schritte hinzufügen.
-7. **Kategorien & Schlagwörter:** Häkchen bei passenden Kategorien setzen.
-8. Auf **„Rezept speichern“** tippen.
+3. **📸 Rezeptbild (Kamera & Galerie):**
+   - Tippen Sie im Rezept-Editor auf **„Kamera“**, um Ihr fertiges Gericht direkt abzufotografieren, oder auf **„Galerie“**, um ein bestehendes Foto auszuwählen.
+   - Das Foto wird automatisch auf Ihren Raspberry Pi hochgeladen und im Offline-Bildcache gespeichert.
+4. **Zutaten erfassen:** Zeilenweise Menge, Einheit und Zutat eingeben.
+5. **Zubereitungsschritte:** Text eingeben und beliebig viele Schritte hinzufügen.
+6. **Kategorien & Schlagwörter:** Häkchen bei passenden Kategorien setzen.
+7. Auf **„Rezept speichern“** tippen – das Rezept wird lokal gespeichert und automatisch mit dem Server synchronisiert.
 
 ---
 
@@ -173,12 +205,12 @@ Rezeptschatz unterstützt das universelle **Schema.org (JSON-LD)** Format und fu
 
 ---
 
-### Weg 3: 📷 Kochbuch-Scan (OCR)
+### Weg 3: 📷 Kochbuch-Scan (OCR & Kamera)
 *Für Rezepte aus gedruckten Büchern, Zeitschriften oder handschriftlichen Notizen.*
 
 1. Wählen Sie im Menü **Rezepte > ➔ Scann ein Rezept** (`/recipes/scan`).
-2. Fotografieren Sie die Rezeptseite gut ausgeleuchtet ab.
-3. Die integrierte Texterkennung (**Tesseract OCR**) liest den Text ein.
+2. **Kamera oder Galerie:** Fotografieren Sie die Rezeptseite direkt mit der Smartphone-Kamera (gut ausgeleuchtet) oder wählen Sie ein bestehendes Foto aus Ihrer Galerie aus.
+3. Die Texterkennung (**Tesseract OCR** im Web bzw. optionale **Google Gemini Vision**-Analyse in der App) liest den Text ein.
 4. Titel, Zutatenmengen und Zubereitungsschritte werden automatisch getrennt und strukturiert.
 5. In der Vorschau kurz prüfen und auf **„Rezept speichern“** tippen.
 
@@ -188,7 +220,7 @@ Rezeptschatz unterstützt das universelle **Schema.org (JSON-LD)** Format und fu
 *Wenn Sie vor dem geöffneten Kühlschrank stehen und Inspiration aus Resten brauchen.*
 
 1. Wählen Sie im Menü **Rezepte > ➔ Mit KI & Kühlschrank kochen** (`/recipes/chatgpt`).
-2. Fotografieren Sie das Innere Ihres Kühlschranks oder Vorratsschranks.
+2. **Echte Kamera- & Galerie-Anbindung:** Fotografieren Sie das Innere Ihres Kühlschranks oder Vorratsschranks direkt mit der Kamera oder wählen Sie ein Foto aus der Galerie.
 3. Kriterien wählen (Zeitaufwand, Portionen, Ernährungsweise wie Normal, Vegetarisch, Low-Carb).
 4. Tippen Sie auf **„✨ Rezept aus Kühlschrankfoto zaubern“**.
 5. **Google Gemini** erkennt alle sichtbaren Zutaten, kreiert ein massgeschneidertes Rezept und berechnet automatisch realistische Nährwerte pro Portion.
@@ -229,11 +261,12 @@ Haben Sie Rezepte ohne Nährwerte oder möchten Sie ein Gericht auf Kalorien und
 
 ---
 
-## 7. Einkaufsliste
+## 7. Einkaufsliste (inkl. Supermarkt-Abteilungen)
 
 Die Einkaufsliste (`/shopping-list`) hilft beim organisierten Einkauf:
 
 - **Zutaten übernehmen:** Aus jeder Rezeptansicht mit einem Klick auf *„Zur Einkaufsliste hinzufügen“* (in der gewünschten Portionsmenge!).
+- **🛒 Nach Supermarkt-Abteilung gruppieren:** Tippen Sie auf den Filter-Chip **„Nach Abteilung“**, um alle Einkaufsartikel automatisch nach Supermarkt-Bereichen zu sortieren (z. B. *Obst & Gemüse*, *Milchprodukte & Eier*, *Fleisch & Fisch*, *Backwaren & Getreide*, *Vorrat & Gewürze*, *Sonstiges*). So laufen Sie im Laden nicht mehr kreuz und quer!
 - **Eigene Artikel hinzufügen:** Schnelleingabe für spontane Einkäufe (z. B. *„Milch“*, *„Mineralwasser“*).
 - **Abhaken im Laden:** Tippen Sie auf die Checkbox eines Artikels. Der Eintrag wird durchgestrichen und rückt nach unten.
 - **Bereinigen:** *„Erledigte entfernen“* löscht alle abgehakten Artikel mit einem Klick.
@@ -243,7 +276,7 @@ Die Einkaufsliste (`/shopping-list`) hilft beim organisierten Einkauf:
 
 ## 8. Menüplaner
 
-Der Menüplaner (`/meal-planner`) strukturiert Ihre Kochwoche von Montag bis Sonntag:
+Der Menüplaner (`/meal-planner`) strukturiert Ihre Kochwoche von Montag bis Sonntag – übersichtlich sowohl auf dem Tablet als auch in der kompakten Smartphone-Ansicht:
 
 - **Wochennavigation:** Bequem zwischen der aktuellen, nächsten oder vergangenen Kalenderwoche blättern.
 - **Gericht zuweisen:** Wählen Sie bei einem Wochentag einfach das gewünschte Rezept aus Ihrer Sammlung aus.
@@ -257,6 +290,7 @@ Der Menüplaner (`/meal-planner`) strukturiert Ihre Kochwoche von Montag bis Son
 Bringen eine klare Grundstruktur nach Hauptzutaten und Gängen:
 - **Hauptzutaten:** Fleisch, Geflügel, Fisch, Teigwaren, Reis, Kartoffel, Gemüse, Pilz, Käse.
 - **Mahlzeitenarten:** Suppe, Salat, Dessert, Backen.
+- **1:1 Datenbank-Synchronisation:** Alle Kategorien auf dem Raspberry Pi werden exakt mit der Flutter-App synchronisiert, inklusive aktueller Rezeptanzahl pro Kategorie.
 - **Individuelle Farben:** Jede Kategorie kann eine eigene Erkennungsfarbe tragen.
 - **Automatische Erkennung:** Anhand der Zutaten werden Rezepte automatisch den passenden Kategorien zugewiesen.
 
@@ -268,24 +302,29 @@ Ergänzen die Kategorien um Eigenschaften wie Anlässe, Zubereitungsarten oder S
 
 ---
 
-## 10. 📱 Mobile Flutter-App: Synchronisation & Offline-Nutzung
+## 10. 📱 Mobile Flutter-App: 2-Wege-Sync, Updates & Offline-Nutzung
 
-Neben der Web-Applikation steht die native mobile **Rezeptschatz Flutter-App** für Android und iOS bereit.
+Neben der Web-Applikation steht die native mobile **Rezeptschatz Flutter-App** für Android-Smartphones und Tablets bereit.
 
-### Neues hellblaues App-Icon
+### App-Icon & feste App-Signatur
 - Die App präsentiert sich mit einem modernen, randlosen App-Icon (goldenes Rezeptbuch in einer Holz-Schatztruhe auf harmonischem hellblauem Hintergrund).
 - Unterstützt moderne **Android Adaptive Icons** (z. B. auf Samsung One UI), sodass das Symbol randlos und ohne störenden weissen Rahmen dargestellt wird.
+- Die App ist mit einer festen Release-Signatur (`ch.hofer.rezeptschatz`) signiert – künftige Updates lassen sich direkt über die bestehende App installieren, ohne dass Ihre Daten verloren gehen.
 
-### Rezepte aus der Datenbank aktualisieren (Sync)
-Haben Sie auf dem PC oder Tablet neue Rezepte hinzugefügt oder Nährwerte berechnet?
-1. Öffnen Sie die Rezeptschatz-App auf Ihrem Smartphone.
-2. Tippen Sie oben in der Navigationsleiste auf das **Cloud-Download- / Sync-Symbol** (🔄).
-3. Bestätigen Sie im Dialog **„Rezepte synchronisieren“**.
-4. Die App gleicht alle neuen und bearbeiteten Rezepte, Bilder, Nährwerte und Kategorien blitzschnell mit der MariaDB-Datenbank auf Ihrem Raspberry Pi ab.
+### 2-Wege-Synchronisation & Auto-Sync beim Start
+Rezeptschatz synchronisiert in **beide Richtungen** zwischen Ihrer Smartphone-App und der MariaDB-Datenbank auf Ihrem Raspberry Pi:
+- **Automatischer Start-Sync:** Beim Öffnen der App gleicht Rezeptschatz neue und aktualisierte Rezepte im Hintergrund automatisch mit dem Server ab.
+- **Manueller Sync:** Tippen Sie oben in der Navigationsleiste auf das **Sync-Symbol (🔄)** und bestätigen Sie **„Rezepte synchronisieren“**.
+- **Änderungen in beide Richtungen:** Wenn Sie in der App ein neues Rezept erstellen, ein bestehendes Rezept bearbeiten, ein Foto hochladen oder ein Rezept löschen, wird die Änderung direkt auf den Raspberry Pi übertragen – und steht sofort auch auf dem Tablet und Laptop bereit.
 
-### Offline-Fähigkeit in der Küche
-- Einmal synchronisiert, sind alle Rezepte, Zutaten und Zubereitungsschritte lokal auf dem Smartphone gespeichert.
-- Sie können auch im Keller, im Supermarkt ohne Empfang oder in der Ferienwohnung offline auf Ihre gesamte Rezeptsammlung zugreifen.
+### Automatisches Update-Banner
+- Beim App-Start prüft Rezeptschatz automatisch, ob eine neuere App-Version verfügbar ist (`/api/v1/app-version`).
+- Sobald ein Update bereitsteht, erscheint ganz oben in der Rezeptübersicht ein gut sichtbares **Update-Banner**. Mit einem Tipp laden Sie die neue `RezeptSchatz.apk` herunter und aktualisieren die App in Sekunden.
+
+### Offline-Bildcache & Offline-Fähigkeit in der Küche
+- Einmal synchronisiert, sind alle Rezepte, Zutaten, Zubereitungsschritte und Kategorien lokal auf dem Smartphone gespeichert.
+- **Offline-Bildcache:** Auch die Rezeptfotos werden beim ersten Laden automatisch lokal zwischengespeichert.
+- Sie können daher auch im Supermarkt ohne Empfang, im Keller oder in der Ferienwohnung **vollständig offline** durch Ihre gesamte Rezeptsammlung inklusive Bildern blättern.
 
 ---
 
@@ -294,7 +333,7 @@ Haben Sie auf dem PC oder Tablet neue Rezepte hinzugefügt oder Nährwerte berec
 Für Wartungsarbeiten auf Ihrem Raspberry Pi (`pironman:/var/www/rezeptschatz`) stehen Ihnen folgende Konsolenbefehle zur Verfügung:
 
 ### Software-Aktualisierung (Git Pull)
-Um die neuesten Funktionen und Fehlerbehebungen auf den Server zu laden:
+Um die neuesten Funktionen, die aktuelle `RezeptSchatz.apk` (`public/downloads/RezeptSchatz.apk`) und Fehlerbehebungen auf den Server zu laden:
 ```bash
 cd /var/www/rezeptschatz
 sudo git reset --hard origin/main
@@ -303,12 +342,12 @@ php artisan optimize:clear
 sudo systemctl restart php*-fpm
 ```
 
-> **Tipp bei Git-Fehlermeldungen („dubiose Besitzverhältnisse“ oder Permission denied bei FETCH_HEAD):**
-> Sollte Git die Aktualisierung verweigern, liegt das daran, dass der Server-Ordner dem Benutzer `pi` gehört, aber Webserver-Prozesse darauf zugreifen. Einmalig ausführen:
-> ```bash
-> git config --global --add safe.directory /var/www/rezeptschatz
-> sudo chown -R pi:www-data /var/www/rezeptschatz/.git
-> ```
+### Wichtige API-Endpunkte für die Flutter-App
+- `GET /api/v1/app-version`: Meldet die aktuelle App-Version und den Download-Link für das In-App Update-Banner.
+- `POST /api/v1/auth/password`: Ermöglicht angemeldeten Benutzern das Ändern ihres Passworts direkt aus der App.
+- `GET / POST / PUT / DELETE /api/v1/recipes`: 2-Wege-Synchronisation aller Rezepte.
+- `POST /api/v1/recipes/{id}/image`: Direkter Foto-Upload (Kamera/Galerie) aus dem App-Rezept-Editor.
+- `GET /api/v1/categories`: Liefert die Kategorien 1:1 aus der MariaDB-Datenbank.
 
 ### Neuer Nährwert-Konsolenbefehl (`get:nutritional-val`)
 Ermittelt, berechnet und speichert Nährwerte für jedes Rezept direkt im Terminal:
@@ -351,10 +390,11 @@ php artisan optimize:clear
 
 ## Zusammenfassung & Tipps für die Küche
 
-1. **Tablet-Halterung:** Stellen Sie Ihr Tablet mit einer abwischbaren Hülle in die Küche. Im Vollbildmodus bleibt der Bildschirm an und Sie können Zutaten mit nassen Fingern mühelos abhaken.
-2. **Nährwert-Ampel im Blick:** Berechnen Sie bei neuen Rezepten kurz die Nährwerte über den neuen Nährwert-Rechner – so sehen Sie auf einen Blick, wie proteinreich oder kalorienarm das Gericht ist.
-3. **Kühlschrank-Scan:** Achten Sie beim Fotografieren des Kühlschranks darauf, dass das Innenlicht gut leuchtet – so erkennt Google Gemini noch mehr passende Zutaten für spontane Menüs.
-4. **Portionen umrechnen:** Vor dem Kochen kurz auf `+` oder `-` tippen, um Fleisch- und Flüssigkeitsmengen exakt an die Gästezahl anzupassen.
-5. **Mobile Synchronisation:** Vor dem Einkaufen kurz in der Smartphone-App auf den Sync-Button tippen, damit alle neuen Rezepte und Zutaten für den Einkauf offline parat sind.
+1. **Koch-Modus & Display wach halten:** Öffnen Sie in der Küche den **👨‍🍳 Koch-Modus** und aktivieren Sie **☀️ Display wach halten** – so bleibt der Bildschirm an und jeder Schritt ist auch aus einem Meter Entfernung perfekt lesbar.
+2. **Integrierte Timer nutzen:** Tippen Sie bei Garzeiten im Text direkt auf die Zeitangabe (z. B. *„20 Min.“*), statt extra eine separate Timer-App zu öffnen.
+3. **Keine Idee für heute Abend?** Ein Tipp auf **🎲 „Überrasch mich!“** in der Rezeptübersicht liefert sofort einen spontanen Vorschlag aus der Familiensammlung.
+4. **Schneller einkaufen:** Aktivieren Sie auf der Einkaufsliste den Filter **„Nach Abteilung“**, damit Obst, Milchprodukte und Vorräte sauber gruppiert sind.
+5. **Portionen umrechnen:** Vor dem Kochen kurz auf `+` oder `-` tippen, um Fleisch- und Flüssigkeitsmengen exakt an die Gästezahl anzupassen.
+6. **Eigenes Foto festhalten:** Hat ein Gericht besonders gut ausgesehen? Direkt im Rezept-Editor mit der Kamera fotografieren – das Bild landet automatisch in Ihrer Sammlung und im Offline-Cache.
 
 *Viel Freude beim Kochen und Geniessen mit Ihrem persönlichen Rezeptschatz!* 🍳🥗🥖
