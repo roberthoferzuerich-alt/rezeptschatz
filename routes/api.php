@@ -21,8 +21,8 @@ Route::prefix('v1')->group(function () {
         return response()->json([
             'success' => true,
             'data' => [
-                'latest_version' => '1.1.0',
-                'build_number' => 2,
+                'latest_version' => '1.1.1',
+                'build_number' => 3,
                 'download_url' => url('/download'),
                 'apk_url' => url('/download/apk'),
                 'release_notes' => '2-Wege-Sync, Auto-Sync, Koch-Timer, Bildschirm-Wachhalte-Modus, Teilen & Kamera-Scan.',
