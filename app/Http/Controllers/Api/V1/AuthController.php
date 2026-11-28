@@ -94,5 +94,34 @@ class AuthController extends Controller
             ],
         ]);
     }
-}
 
+    /**
+     * Aendert das Passwort des aktuell angemeldeten Benutzers.
+     */
+    public function changePassword(Request $request): JsonResponse
+    {
+        $request->validate([
+            'current_password' => ['required', 'string'],
+            'new_password' => ['required', 'string', 'min:6', 'max:255'],
+        ]);
+
+        $user = $request->user();
+        if (!Hash::check($request->input('current_password'), $user->password)) {
+            return response()->json([
+                'success' => false,
+                'error' => [
+                    'code' => 'INVALID_CURRENT_PASSWORD',
+                    'message' => 'Das aktuelle Passwort ist nicht korrekt.',
+                ],
+            ], 422);
+        }
+
+        $user->password = Hash::make($request->input('new_password'));
+        $user->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Passwort erfolgreich auf dem Server geaendert.',
+        ]);
+    }
+}

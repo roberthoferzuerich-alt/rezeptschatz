@@ -21,8 +21,8 @@ Route::prefix('v1')->group(function () {
         return response()->json([
             'success' => true,
             'data' => [
-                'latest_version' => '1.1.4',
-                'build_number' => 6,
+                'latest_version' => '1.1.5',
+                'build_number' => 7,
                 'download_url' => url('/download'),
                 'apk_url' => url('/download/apk'),
                 'release_notes' => '2-Wege-Sync, Auto-Sync, Koch-Timer, Bildschirm-Wachhalte-Modus, Teilen & Kamera-Scan.',
@@ -35,6 +35,7 @@ Route::prefix('v1')->group(function () {
         // Authentifizierung & Benutzerinfo
         Route::post('/auth/logout', [AuthController::class, 'logout']);
         Route::get('/auth/me', [AuthController::class, 'me']);
+        Route::post('/auth/password', [AuthController::class, 'changePassword']);
 
         // Synchronisation (Push & Pull)
         Route::post('/sync/push', [SyncController::class, 'push']);
